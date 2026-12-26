@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap');
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-pixel: 'Press Start 2P', monospace;
+    --font-hud: 'Silkscreen', monospace;
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: var(--color-neutral-800);
+    --color-accent-content: var(--color-neutral-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+        --arcade-bg: #f4f1ea;
+        --arcade-panel: #fffdf7;
+        --arcade-ink: #17171f;
+        --arcade-muted: #625f55;
+        --arcade-border: #17171f;
+        --arcade-cyan: #087ea4;
+        --arcade-magenta: #c02683;
+        --arcade-yellow: #eab308;
+        --arcade-green: #16803b;
+    }
+
+    :root.dark {
+        color-scheme: dark;
+        --arcade-bg: #0f0f1a;
+        --arcade-panel: #1a1a2e;
+        --arcade-ink: #f7f7ff;
+        --arcade-muted: #b8b8c9;
+        --arcade-border: #f7f7ff;
+        --arcade-cyan: #22d3ee;
+        --arcade-magenta: #f472b6;
+        --arcade-yellow: #fde047;
+        --arcade-green: #84cc16;
+    }
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    body {
+        background-color: var(--arcade-bg);
+        color: var(--arcade-ink);
+        background-image:
+            linear-gradient(rgba(127, 127, 127, .035) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(127, 127, 127, .035) 1px, transparent 1px);
+        background-size: 16px 16px;
+    }
+}
+
+@layer components {
+    .arcade-pixel {
+        font-family: var(--font-pixel);
+    }
+
+    .arcade-hud {
+        font-family: var(--font-hud);
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .arcade-panel {
+        border: 2px solid var(--arcade-border);
+        background: var(--arcade-panel);
+        box-shadow: 4px 4px 0 0 #000;
+        border-radius: 2px;
+    }
+
+    .arcade-inset {
+        border: 2px solid var(--arcade-border);
+        background: var(--arcade-panel);
+        border-radius: 2px;
+    }
+
+    .arcade-button {
+        min-height: 2.25rem;
+        border: 2px solid var(--arcade-border);
+        border-radius: 2px;
+        padding-inline: .9rem;
+        font-family: var(--font-hud);
+        font-weight: 700;
+        text-transform: uppercase;
+        box-shadow: 4px 4px 0 0 #000;
+        transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+
+    .arcade-button:hover {
+        transform: translate(-1px, -1px);
+    }
+
+    .arcade-button:active {
+        transform: translate(4px, 4px);
+        box-shadow: none;
+    }
+
+    .arcade-button-primary {
+        background: var(--arcade-cyan);
+        color: #081018;
+    }
+
+    .arcade-button-danger {
+        background: #ef4444;
+        color: #fff;
+    }
+
+    .arcade-button-outline,
+    .arcade-button-ghost {
+        background: var(--arcade-panel);
+        color: var(--arcade-ink);
+    }
+
+    .arcade-button:disabled,
+    .arcade-button[disabled] {
+        cursor: not-allowed;
+        opacity: .55;
+        box-shadow: none;
+    }
+
+    .arcade-divider {
+        height: 8px;
+        background:
+            repeating-linear-gradient(90deg, var(--arcade-border) 0 8px, transparent 8px 16px);
+        opacity: .18;
+    }
+
+    .arcade-input {
+        border: 2px solid var(--arcade-border) !important;
+        border-radius: 2px !important;
+        background: var(--arcade-panel) !important;
+    }
+
+    .arcade-input:focus {
+        outline: 3px solid var(--arcade-cyan) !important;
+        outline-offset: 2px;
+    }
+
+    .arcade-table {
+        border: 2px solid var(--arcade-border);
+        background: var(--arcade-panel);
+        box-shadow: 4px 4px 0 0 #000;
+    }
+
+    .arcade-table thead {
+        background: color-mix(in srgb, var(--arcade-cyan) 22%, var(--arcade-panel));
+        font-family: var(--font-hud);
+        text-transform: uppercase;
+    }
+
+    .arcade-table tbody tr {
+        border-top: 2px solid color-mix(in srgb, var(--arcade-border) 55%, transparent);
+    }
+
+    .arcade-table tbody tr:hover {
+        background: color-mix(in srgb, var(--arcade-cyan) 10%, transparent);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/* \[:where(&)\]:size-4 {
+    @apply size-4;
+} */
