@@ -19,6 +19,22 @@ new #[Title('Keranjang & Checkout')] class extends Component {
     public bool $showPaymentUnavailableMessage = false;
 
     /**
+     * Open the checkout confirmation before creating an order.
+     */
+    public function confirmCheckout(): void
+    {
+        Flux::modal('confirm-checkout')->show();
+    }
+
+    /**
+     * Cancel the checkout confirmation.
+     */
+    public function cancelCheckout(): void
+    {
+        Flux::modal('confirm-checkout')->close();
+    }
+
+    /**
      * Increment or decrement a menu quantity inside the session cart.
      */
     public function updateQuantity(int $menuId, int $delta): void
@@ -68,6 +84,8 @@ new #[Title('Keranjang & Checkout')] class extends Component {
      */
     public function checkout(): void
     {
+        Flux::modal('confirm-checkout')->close();
+
         $this->validate([
             'notes' => ['nullable', 'string', 'max:500'],
         ]);
@@ -370,7 +388,7 @@ new #[Title('Keranjang & Checkout')] class extends Component {
                     @endif
 
                     <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <flux:button variant="primary" wire:click="checkout" wire:loading.attr="disabled" class="arcade-button arcade-button-primary">
+                        <flux:button variant="primary" wire:click="confirmCheckout" wire:loading.attr="disabled" class="arcade-button arcade-button-primary">
                             {{ __('Checkout Pesanan') }}
                         </flux:button>
 
@@ -386,4 +404,29 @@ new #[Title('Keranjang & Checkout')] class extends Component {
             </div>
         @endif
     @endif
+
+    <flux:modal name="confirm-checkout" focusable class="max-w-lg">
+        <div class="space-y-5">
+            <div>
+                <flux:heading size="lg">{{ __('Konfirmasi Checkout') }}</flux:heading>
+                <flux:subheading class="mt-2">
+                    {{ __('Apakan yakin untuk melakukan checkout? Pesanan yang sudah di-checkout tidak bisa dibatalkan') }}
+                </flux:subheading>
+            </div>
+
+            <div class="flex justify-end gap-2">
+                <flux:button variant="filled" wire:click="cancelCheckout">
+                    {{ __('Batal') }}
+                </flux:button>
+
+                <flux:button
+                    variant="primary"
+                    wire:click="checkout"
+                    wire:loading.attr="disabled"
+                >
+                    {{ __('Ya, Checkout') }}
+                </flux:button>
+            </div>
+        </div>
+    </flux:modal>
 </div>

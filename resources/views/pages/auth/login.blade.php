@@ -3,7 +3,7 @@
         <div class="text-center">
             <div class="arcade-pixel text-[10px] leading-relaxed text-[var(--arcade-cyan)]">MEGA CANTEEN</div>
         </div>
-        <x-auth-header :title="__('Log in to your account')" :description="__('Masukkan NIS dan password Anda untuk masuk')" />
+        <x-auth-header :title="__('Log in to your account')" :description="__('Masukkan NIS dan password untuk masuk')" />
 
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
